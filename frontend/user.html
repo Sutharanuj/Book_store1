@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Library &mdash; Member Area</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">CL</span>
+        <div>
+          <div class="brand-name">City Library</div>
+          <div class="brand-tag">Member Area</div>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a href="/index.html">Home</a>
+        <a href="/user.html" class="active">Member</a>
+        <a href="/librarian.html">Librarian</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Browse the Catalogue</h2>
+        <p class="muted">Search by title, author, category, or ISBN. Apply for any book that has copies available.</p>
+      </div>
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search by title, author, category, ISBN&hellip;" />
+        <button id="searchBtn" class="btn primary">Search</button>
+        <button id="clearBtn" class="btn ghost">Show all</button>
+      </div>
+      <div id="bookGrid" class="book-grid"></div>
+      <p id="noResults" class="empty hidden">No books matched your search.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Check My Applications</h2>
+        <p class="muted">Enter your phone number to see status of every book you applied for.</p>
+      </div>
+      <div class="search-bar">
+        <input id="lookupPhone" type="text" placeholder="Your phone number" />
+        <button id="lookupBtn" class="btn primary">Look up</button>
+      </div>
+      <div id="myApplications"></div>
+    </section>
+  </main>
+
+  <div id="applyModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <h2>Apply for a Book</h2>
+      <p id="modalBookInfo" class="muted"></p>
+      <form id="applyForm" class="form">
+        <label>
+          <span>Full name *</span>
+          <input name="userName" type="text" required minlength="2" />
+        </label>
+        <label>
+          <span>Phone number *</span>
+          <input name="userPhone" type="tel" required pattern="[0-9+\-\s]{6,15}" />
+        </label>
+        <label>
+          <span>Email (optional)</span>
+          <input name="userEmail" type="email" />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelApply">Cancel</button>
+          <button type="submit" class="btn primary">Submit Application</button>
+        </div>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; City Library</p></div>
+  </footer>
+
+  <script src="/js/user.js"></script>
+</body>
+</html>

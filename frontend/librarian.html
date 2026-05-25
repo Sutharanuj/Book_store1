@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Library &mdash; Librarian Desk</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">CL</span>
+        <div>
+          <div class="brand-name">City Library</div>
+          <div class="brand-tag">Librarian Desk</div>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a href="/index.html">Home</a>
+        <a href="/user.html">Member</a>
+        <a href="/librarian.html" class="active">Librarian</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="stats-row" id="statsRow"></section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="pending">Pending Applications <span class="tab-count" id="countPending">0</span></button>
+      <button class="tab" data-tab="issued">Issued Books <span class="tab-count" id="countIssued">0</span></button>
+      <button class="tab" data-tab="catalogue">Catalogue</button>
+      <button class="tab" data-tab="add">Add Book</button>
+    </div>
+
+    <section class="tab-panel" id="panel-pending">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Pending Applications</h2>
+            <p class="muted">Approve to issue the book (due date is automatically one week from now) or reject.</p>
+          </div>
+          <button class="btn ghost" id="refreshPending">Refresh</button>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-issued">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Issued Books</h2>
+            <p class="muted">Search by borrower name, phone, book title, or author.</p>
+          </div>
+          <div class="head-actions">
+            <a class="btn ghost" href="/api/export/issued.csv">Export CSV</a>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input id="issuedSearch" type="text" placeholder="Search borrower or book&hellip;" />
+          <label class="checkbox">
+            <input type="checkbox" id="activeOnly" checked /> Only active loans
+          </label>
+        </div>
+        <div id="issuedList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-catalogue">
+      <div class="panel">
+        <div class="panel-head"><h2>Full Catalogue</h2></div>
+        <div id="catalogueList"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panel-add">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Add a Book to the Catalogue</h2>
+          <p class="muted">Adds a new title with the specified number of copies.</p>
+        </div>
+        <form id="addBookForm" class="form two-col">
+          <label><span>Title *</span><input name="title" required /></label>
+          <label><span>Author *</span><input name="author" required /></label>
+          <label><span>Category</span><input name="category" placeholder="Fiction, Programming&hellip;" /></label>
+          <label><span>ISBN</span><input name="isbn" /></label>
+          <label><span>Number of copies</span><input name="totalCopies" type="number" min="1" value="1" /></label>
+          <div class="form-actions full">
+            <button type="submit" class="btn primary">Add Book</button>
+            <span id="addMessage" class="form-message"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; City Library</p></div>
+  </footer>
+
+  <script src="/js/librarian.js"></script>
+</body>
+</html>
